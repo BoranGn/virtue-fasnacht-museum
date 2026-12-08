@@ -1,14 +1,14 @@
 {
-  "schema": "sandbox",
+  "schema": "fasnacht",
   "context": {
     "contentFactory": "InMemoryContentFactory",
-    "resolvers": ["thumbnailsImages"]
+    "resolvers": ["imagePreviews"]
   },
   "operators": {
     "enumerator": {
       "factory": "FileSystemEnumerator",
       "parameters": {
-        "path": "./sandbox/media/images",
+        "path": "../virtulearn-media/",
         "depth": "3",
         "mediaTypes": "IMAGE"
       }
@@ -19,14 +19,17 @@
     "persister": {
       "factory": "PersistRetrievableTransformer"
     },
-    "source": {
+    "file": {
       "field": "file"
     },
     "clip": {
       "field": "clip"
     },
-    "thumbnail": {
-      "exporter": "thumbnailImage"
+    "ocr": {
+      "field": "ocr"
+    },
+    "preview": {
+      "exporter": "imagePreview"
     }
   },
   "operations": {
@@ -41,21 +44,22 @@
       "operator": "persister",
       "inputs": ["decoder"]
     },
-    "source": {
-      "operator": "source",
+    "file": {
+      "operator": "file",
       "inputs": ["persist"]
     },
     "clip": {
       "operator": "clip",
-      "inputs": ["source"]
+      "inputs": ["file"]
     },
-    "thumbnail": {
-      "operator": "thumbnail",
+    "ocr": {
+      "operator": "ocr",
       "inputs": ["clip"]
+    },
+    "preview": {
+      "operator": "preview",
+      "inputs": ["ocr"]
     }
   },
-  "output": [
-    "thumbnail"
-  ],
-  "mergeType": "MERGE"
+  "output": ["preview"]
 }

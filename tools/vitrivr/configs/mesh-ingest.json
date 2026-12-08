@@ -1,38 +1,32 @@
 {
-  "schema": "sandbox",
+  "schema": "fasnacht",
   "context": {
     "contentFactory": "InMemoryContentFactory",
-    "resolvers": ["thumbnails3d"]
+    "resolvers": ["meshPreviews"]
   },
   "operators": {
     "enumerator": {
       "factory": "FileSystemEnumerator",
       "parameters": {
-        "path": "./sandbox/media/3d",
+        "path": "../virtulearn-media/",
         "depth": "3",
         "mediaTypes": "MESH"
       }
     },
     "decoder": {
-      "factory": "MeshDecoder",
-      "parameters": {
-        "timeWindowMs": "10000"
-      }
+      "factory": "MeshDecoder"
     },
     "persister": {
       "factory": "PersistRetrievableTransformer"
     },
-    "metadata": {
-      "field": "video"
-    },
-    "source": {
+    "file": {
       "field": "file"
     },
     "clip": {
       "field": "clip"
     },
-    "thumbnail": {
-      "exporter": "modelexporter"
+    "preview": {
+      "exporter": "meshPreview"
     }
   },
   "operations": {
@@ -47,25 +41,18 @@
       "operator": "persister",
       "inputs": ["decoder"]
     },
-    "metadata": {
-      "operator": "metadata",
+    "file": {
+      "operator": "file",
       "inputs": ["persist"]
-    },
-    "source": {
-      "operator": "source",
-      "inputs": ["metadata"]
     },
     "clip": {
       "operator": "clip",
-      "inputs": ["source"]
+      "inputs": ["file"]
     },
-    "thumbnail": {
-      "operator": "thumbnail",
+    "preview": {
+      "operator": "preview",
       "inputs": ["clip"]
     }
   },
-  "output": [
-    "thumbnail"
-  ],
-  "mergeType": "MERGE"
+  "output": ["preview"]
 }

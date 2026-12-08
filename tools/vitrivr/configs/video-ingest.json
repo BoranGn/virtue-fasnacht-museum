@@ -1,14 +1,14 @@
 {
-  "schema": "sandbox",
+  "schema": "fasnacht",
   "context": {
     "contentFactory": "InMemoryContentFactory",
-    "resolvers": ["thumbnailsVideos"]
+    "resolvers": ["videoPreviews"]
   },
   "operators": {
     "enumerator": {
       "factory": "FileSystemEnumerator",
       "parameters": {
-        "path": "./sandbox/media/videos",
+        "path": "../virtulearn-media/",
         "depth": "3",
         "mediaTypes": "VIDEO"
       }
@@ -25,11 +25,11 @@
     "persister": {
       "factory": "PersistRetrievableTransformer"
     },
-    "metadata": {
-      "field": "video"
-    },
-    "source": {
+    "file": {
       "field": "file"
+    },
+    "video": {
+      "field": "video"
     },
     "time": {
       "field": "time"
@@ -37,8 +37,11 @@
     "clip": {
       "field": "clip"
     },
-    "thumbnail": {
-      "exporter": "thumbnailVideo"
+    "ocr": {
+      "field": "ocr"
+    },
+    "preview": {
+      "exporter": "videoPreview"
     }
   },
   "operations": {
@@ -49,37 +52,38 @@
       "operator": "decoder",
       "inputs": ["enumerator"]
     },
-    "middle": {
+    "aggregate": {
       "operator": "aggregator",
       "inputs": ["decoder"]
     },
     "persist": {
       "operator": "persister",
-      "inputs": ["middle"]
+      "inputs": ["aggregate"]
     },
-    "metadata": {
-      "operator": "metadata",
+    "file": {
+      "operator": "file",
       "inputs": ["persist"]
     },
-    "source": {
-      "operator": "source",
-      "inputs": ["metadata"]
+    "video": {
+      "operator": "video",
+      "inputs": ["file"]
     },
     "time": {
       "operator": "time",
-      "inputs": ["source"]
+      "inputs": ["video"]
     },
     "clip": {
       "operator": "clip",
       "inputs": ["time"]
     },
-    "thumbnail": {
-      "operator": "thumbnail",
+    "ocr": {
+      "operator": "ocr",
       "inputs": ["clip"]
+    },
+    "preview": {
+      "operator": "preview",
+      "inputs": ["ocr"]
     }
   },
-  "output": [
-    "thumbnail"
-  ],
-  "mergeType": "MERGE"
+  "output": ["preview"]
 }
