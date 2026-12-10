@@ -18,6 +18,7 @@
 [ext_resource type="Shape3D" uid="uid://uc7owi5j7ib0" path="res://addons/godot-xr-tools/hands/scenes/collision/hand_palm.shape" id="11_hand_palm"]
 [ext_resource type="Script" uid="uid://birhengy0njg6" path="res://Museum-Scripts/EnterSubmitTrigger.cs" id="11_lfmf2"]
 [ext_resource type="Script" uid="uid://ceq3su0kf7oor" path="res://Player/InputArea/VisibilityController.cs" id="12_visibility"]
+[ext_resource type="PackedScene" uid="uid://6y7i7fgjy62k" path="res://Player/ExhibitionSelection/2Din3DBack.tscn" id="16_o28un"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvl01"]
 albedo_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
@@ -615,6 +616,10 @@ script = ExtResource("12_visibility")
 GoBackRootPath = NodePath("../GoBack")
 InputRootPath = NodePath("../Input")
 LeftPickupPath = NodePath("../CollisionHandLeft/FunctionPickup")
+
+[node name="ExhibitionSelection" parent="XROrigin3D/LeftController" unique_id=483059812 instance=ExtResource("16_o28un")]
+transform = Transform3D(0.19318517, 0, 0.05176381, 0, 0.2, 0, -0.05176381, 0, 0.19318517, 0.2, 0, -0.2)
+visible = false
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=1855454782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)

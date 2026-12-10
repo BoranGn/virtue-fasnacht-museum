@@ -14,6 +14,9 @@ public partial class VisibilityController : Node
 	private Node _goBackRoot;
 	private bool _inputActive;
 	private Node _inputRoot;
+	private bool _exhibitionActive;
+	private Node _exhibitionRoot;
+	private XRController3D _leftController;
 	private Node _leftPickup;
 	private Node3D _museumNode;
 	private OriginalSizeController _originalSizeController;
@@ -39,6 +42,11 @@ public partial class VisibilityController : Node
 		NodeTreeActivator.SetActive(_inputRoot, false);
 		_goBackActive = false;
 		_inputActive = false;
+		_leftController = GetParent<XRController3D>();
+		_exhibitionRoot = GetNode("../ExhibitionSelection");
+
+		NodeTreeActivator.SetActive(_exhibitionRoot, false);
+		_exhibitionActive = false;
 
 		var museumButton = await this.WaitFor(
 			() => _goBackRoot.FindChild("Museum", true, false) as Button,
@@ -54,10 +62,18 @@ public partial class VisibilityController : Node
 	public override void _Process(double delta)
 	{
 		var gripPressed = _leftPickup.Get("grip_pressed").AsBool();
-		var inOriginalSizeRoom = _museumNode.Visible && (_originalSizeController?.IsInOriginalSizeRoom ?? false);
+		var triggerPressed = _leftController.IsButtonPressed("trigger_click");
 
-		SetInputActive(_museumNode.Visible && !inOriginalSizeRoom && gripPressed);
+		var inOriginalSizeRoom = _museumNode.Visible &&
+			(_originalSizeController?.IsInOriginalSizeRoom ?? false);
+
+		SetInputActive(_museumNode.Visible && !inOriginalSizeRoom
+			&& gripPressed && !triggerPressed);
+
 		SetGoBackActive(inOriginalSizeRoom && gripPressed);
+
+		SetExhibitionActive(_museumNode.Visible && !inOriginalSizeRoom
+			&& triggerPressed);
 	}
 
 	/// <summary>
@@ -84,5 +100,16 @@ public partial class VisibilityController : Node
 
 		_inputActive = active;
 		NodeTreeActivator.SetActive(_inputRoot, active);
+	}
+	/// <summary>
+	/// Sets the exhibition selection menu as active or inactive.
+	/// </summary>
+	private void SetExhibitionActive(bool active)
+	{
+		if (_exhibitionActive == active)
+			return;
+
+		_exhibitionActive = active;
+		NodeTreeActivator.SetActive(_exhibitionRoot, active);
 	}
 }
