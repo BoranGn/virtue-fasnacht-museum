@@ -1,5 +1,5 @@
 {
   "serverIp": "10.34.64.81",
-  "tutorial": false,
+  "tutorial": true,
   "query": "default"
 }

@@ -137,13 +137,14 @@ public partial class OriginalSizeController : Node
 	private void MoveObjectToRoom(Object3DDisplayInstance instance, Node3D origin, MeshInstance3D maximum, bool applyMinimum)
 	{
 		PrepareObject(instance, origin);
+
 		var bounds = instance.OriginalBounds;
 		var maxSize = PlacementBounds.ScaledMeshBounds(maximum).Size;
 		var minSize = applyMinimum ? PlacementBounds.ScaledMeshBounds(_smallMin).Size : (Vector3?)null;
 		var (scale, position) = OriginalSizeFitter.Calculate(bounds, maxSize, minSize);
 
 		origin.Scale = Vector3.One * scale;
-		origin.Position = position;
+		origin.Position = position + new Vector3(0, applyMinimum ? 1.4f : 0.0f, 0);
 	}
 
 	/// <summary>

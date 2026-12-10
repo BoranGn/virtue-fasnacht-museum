@@ -12,5 +12,5 @@ public sealed class VitrivrSettings(string currentIp, string mediaFolderPath)
 
 	public string QueryUrl => $"http://{CurrentIp}:7070/api/fasnacht/query";
 	public string SchemaListUrl =>  $"http://{CurrentIp}:7070/api/schema/list";
-	public string MediaBaseUrl => $"http://{CurrentIp}:9090/";
+	public string MediaBaseUrl => $"http://{CurrentIp}:9090/virtue-media/explore";
 }

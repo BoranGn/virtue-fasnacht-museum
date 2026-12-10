@@ -116,9 +116,17 @@ public static class VitrivrResponseParser
 	{
 		return Path.GetExtension(fileName).ToLowerInvariant() switch
 		{
-			".jpg" => MediaType.Image,
-			".ogv" => MediaType.Video,
-			".glb" or ".pck" => MediaType.Object3D,
+			".jpg" or ".jpeg" or ".png" or ".webp"
+				or ".tif" or ".tiff" or ".bmp"
+				=> MediaType.Image,
+
+			".mp4" or ".webm" or ".mov" or ".avi"
+				or ".mkv" or ".m4v" or ".ogv" or ".ogg"
+				=> MediaType.Video,
+
+			".glb" or ".pck"
+				=> MediaType.Object3D,
+
 			_ => MediaType.Unknown
 		};
 	}
@@ -129,9 +137,17 @@ public static class VitrivrResponseParser
 	/// <param name="sourceFileName">The original media file name.</param>
 	/// <param name="mediaType">The detected media type.</param>
 	/// <returns>The file name to use for the media.</returns>
-	private static string GetRuntimeFileName(string sourceFileName, MediaType mediaType)
+	private static string GetRuntimeFileName(
+		string sourceFileName,
+		MediaType mediaType)
 	{
-		return mediaType == MediaType.Object3D ? Path.ChangeExtension(sourceFileName, ".pck") : sourceFileName;
+		return mediaType switch
+		{
+			MediaType.Image => Path.ChangeExtension(sourceFileName, ".jpg"),
+			MediaType.Video => Path.ChangeExtension(sourceFileName, ".ogv"),
+			MediaType.Object3D => Path.ChangeExtension(sourceFileName, ".pck"),
+			_ => sourceFileName
+		};
 	}
 
 	/// <summary>
