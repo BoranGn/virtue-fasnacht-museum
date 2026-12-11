@@ -1,8 +1,8 @@
 {
-  "schema": "fasnacht",
+  "schema": "collection",
   "context": {
     "contentFactory": "InMemoryContentFactory",
-    "resolvers": ["meshPreviews"]
+    "resolvers": ["videoPreviews"]
   },
   "operators": {
     "enumerator": {
@@ -10,11 +10,17 @@
       "parameters": {
         "path": "../virtulearn-media/",
         "depth": "3",
-        "mediaTypes": "MESH"
+        "mediaTypes": "VIDEO"
       }
     },
     "decoder": {
-      "factory": "MeshDecoder"
+      "factory": "VideoDecoder",
+      "parameters": {
+        "timeWindowMs": "1000"
+      }
+    },
+    "aggregator": {
+      "factory": "MiddleContentAggregator"
     },
     "persister": {
       "factory": "PersistRetrievableTransformer"
@@ -22,11 +28,20 @@
     "file": {
       "field": "file"
     },
+    "video": {
+      "field": "video"
+    },
+    "time": {
+      "field": "time"
+    },
     "clip": {
       "field": "clip"
     },
+    "ocr": {
+      "field": "ocr"
+    },
     "preview": {
-      "exporter": "meshPreview"
+      "exporter": "videoPreview"
     }
   },
   "operations": {
@@ -37,21 +52,37 @@
       "operator": "decoder",
       "inputs": ["enumerator"]
     },
+    "aggregate": {
+      "operator": "aggregator",
+      "inputs": ["decoder"]
+    },
     "persist": {
       "operator": "persister",
-      "inputs": ["decoder"]
+      "inputs": ["aggregate"]
     },
     "file": {
       "operator": "file",
       "inputs": ["persist"]
     },
+    "video": {
+      "operator": "video",
+      "inputs": ["file"]
+    },
+    "time": {
+      "operator": "time",
+      "inputs": ["video"]
+    },
     "clip": {
       "operator": "clip",
-      "inputs": ["file"]
+      "inputs": ["time"]
+    },
+    "ocr": {
+      "operator": "ocr",
+      "inputs": ["clip"]
     },
     "preview": {
       "operator": "preview",
-      "inputs": ["clip"]
+      "inputs": ["ocr"]
     }
   },
   "output": ["preview"]

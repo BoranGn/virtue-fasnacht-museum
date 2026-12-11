@@ -1,6 +1,6 @@
 {
   "schemas": {
-    "fasnacht": {
+    "collection": {
       "connection": {
         "database": "PgVectorConnectionProvider",
         "parameters": {
@@ -8,7 +8,7 @@
           "port": "5432",
           "database": "fasnacht",
           "username": "vitrivr",
-          "password": "291201"
+          "password": "password"
         }
       },
       "fields": {
@@ -25,9 +25,9 @@
           "factory": "OpticalCharacterRecognition",
           "parameters": {
             "host": "http://localhost:8888/",
-	    "model": "tesseract"
+            "model": "tesseract"
           }
-	},
+        },
         "time": {
           "factory": "TemporalMetadata"
         },
@@ -39,19 +39,19 @@
         "imagePreviews": {
           "factory": "DiskResolver",
           "parameters": {
-            "location": "../previews/images"
+            "location": "../collection/previews/images"
           }
         },
         "videoPreviews": {
           "factory": "DiskResolver",
           "parameters": {
-            "location": "../previews/videos"
+            "location": "../collection/previews/videos"
           }
         },
         "meshPreviews": {
           "factory": "DiskResolver",
           "parameters": {
-            "location": "../previews/models"
+            "location": "../collection/previews/models"
           }
         }
       },
@@ -86,13 +86,205 @@
       },
       "extractionPipelines": {
         "image": {
-          "path": "image-ingest.json"
+          "path": "./collection/image-ingest.json"
         },
         "video": {
-          "path": "video-ingest.json"
+          "path": "./collection/video-ingest.json"
         },
         "mesh": {
-          "path": "mesh-ingest.json"
+          "path": "./collection/mesh-ingest.json"
+        }
+      }
+    },
+    "masks": {
+      "connection": {
+        "database": "PgVectorConnectionProvider",
+        "parameters": {
+          "host": "localhost",
+          "port": "5432",
+          "database": "fasnacht",
+          "username": "vitrivr",
+          "password": "password"
+        }
+      },
+      "fields": {
+        "file": {
+          "factory": "FileSourceMetadata"
+        },
+        "clip": {
+          "factory": "CLIP",
+          "parameters": {
+            "host": "http://localhost:8888/"
+          }
+        },
+        "ocr": {
+          "factory": "OpticalCharacterRecognition",
+          "parameters": {
+            "host": "http://localhost:8888/",
+            "model": "tesseract"
+          }
+        },
+        "time": {
+          "factory": "TemporalMetadata"
+        },
+        "video": {
+          "factory": "VideoSourceMetadata"
+        }
+      },
+      "resolvers": {
+        "imagePreviews": {
+          "factory": "DiskResolver",
+          "parameters": {
+            "location": "../masks/previews/images"
+          }
+        },
+        "videoPreviews": {
+          "factory": "DiskResolver",
+          "parameters": {
+            "location": "../masks/previews/videos"
+          }
+        },
+        "meshPreviews": {
+          "factory": "DiskResolver",
+          "parameters": {
+            "location": "../masks/previews/models"
+          }
+        }
+      },
+      "exporters": {
+        "imagePreview": {
+          "factory": "ThumbnailExporter",
+          "parameters": {
+            "resolver": "imagePreviews",
+            "maxSideResolution": "400",
+            "mimeType": "JPG"
+          }
+        },
+        "videoPreview": {
+          "factory": "ThumbnailExporter",
+          "parameters": {
+            "resolver": "videoPreviews",
+            "maxSideResolution": "400",
+            "mimeType": "JPG"
+          }
+        },
+        "meshPreview": {
+          "factory": "ModelPreviewExporter",
+          "parameters": {
+            "resolver": "meshPreviews",
+            "maxSideResolution": "400",
+            "mimeType": "GLTF",
+            "distance": "1",
+            "format": "gif",
+            "views": "30"
+          }
+        }
+      },
+      "extractionPipelines": {
+        "image": {
+          "path": "./masks/image-ingest.json"
+        },
+        "video": {
+          "path": "./masks/video-ingest.json"
+        },
+        "mesh": {
+          "path": "./masks/mesh-ingest.json"
+        }
+      }
+    },
+    "music": {
+      "connection": {
+        "database": "PgVectorConnectionProvider",
+        "parameters": {
+          "host": "localhost",
+          "port": "5432",
+          "database": "fasnacht",
+          "username": "vitrivr",
+          "password": "password"
+        }
+      },
+      "fields": {
+        "file": {
+          "factory": "FileSourceMetadata"
+        },
+        "clip": {
+          "factory": "CLIP",
+          "parameters": {
+            "host": "http://localhost:8888/"
+          }
+        },
+        "ocr": {
+          "factory": "OpticalCharacterRecognition",
+          "parameters": {
+            "host": "http://localhost:8888/",
+            "model": "tesseract"
+          }
+        },
+        "time": {
+          "factory": "TemporalMetadata"
+        },
+        "video": {
+          "factory": "VideoSourceMetadata"
+        }
+      },
+      "resolvers": {
+        "imagePreviews": {
+          "factory": "DiskResolver",
+          "parameters": {
+            "location": "../music/previews/images"
+          }
+        },
+        "videoPreviews": {
+          "factory": "DiskResolver",
+          "parameters": {
+            "location": "../music/previews/videos"
+          }
+        },
+        "meshPreviews": {
+          "factory": "DiskResolver",
+          "parameters": {
+            "location": "../music/previews/models"
+          }
+        }
+      },
+      "exporters": {
+        "imagePreview": {
+          "factory": "ThumbnailExporter",
+          "parameters": {
+            "resolver": "imagePreviews",
+            "maxSideResolution": "400",
+            "mimeType": "JPG"
+          }
+        },
+        "videoPreview": {
+          "factory": "ThumbnailExporter",
+          "parameters": {
+            "resolver": "videoPreviews",
+            "maxSideResolution": "400",
+            "mimeType": "JPG"
+          }
+        },
+        "meshPreview": {
+          "factory": "ModelPreviewExporter",
+          "parameters": {
+            "resolver": "meshPreviews",
+            "maxSideResolution": "400",
+            "mimeType": "GLTF",
+            "distance": "1",
+            "format": "gif",
+            "views": "30"
+          }
+        }
+      },
+      "extractionPipelines": {
+        "image": {
+          "path": "./music/image-ingest.json"
+        },
+        "video": {
+          "path": "./music/video-ingest.json"
+        },
+        "mesh": {
+          "path": "./music/mesh-ingest.json"
         }
       }
     }

@@ -1,5 +1,5 @@
 {
-  "schema": "fasnacht",
+  "schema": "music",
   "context": {
     "contentFactory": "InMemoryContentFactory",
     "resolvers": ["imagePreviews"]
@@ -8,8 +8,8 @@
     "enumerator": {
       "factory": "FileSystemEnumerator",
       "parameters": {
-        "path": "../virtulearn-media/",
-        "depth": "3",
+        "path": "../virtulearn-media/music/",
+        "depth": "2",
         "mediaTypes": "IMAGE"
       }
     },

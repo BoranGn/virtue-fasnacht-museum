@@ -1,0 +1,58 @@
+{
+  "schema": "masks",
+  "context": {
+    "contentFactory": "InMemoryContentFactory",
+    "resolvers": ["meshPreviews"]
+  },
+  "operators": {
+    "enumerator": {
+      "factory": "FileSystemEnumerator",
+      "parameters": {
+        "path": "../virtulearn-media/masks/",
+        "depth": "2",
+        "mediaTypes": "MESH"
+      }
+    },
+    "decoder": {
+      "factory": "MeshDecoder"
+    },
+    "persister": {
+      "factory": "PersistRetrievableTransformer"
+    },
+    "file": {
+      "field": "file"
+    },
+    "clip": {
+      "field": "clip"
+    },
+    "preview": {
+      "exporter": "meshPreview"
+    }
+  },
+  "operations": {
+    "enumerator": {
+      "operator": "enumerator"
+    },
+    "decoder": {
+      "operator": "decoder",
+      "inputs": ["enumerator"]
+    },
+    "persist": {
+      "operator": "persister",
+      "inputs": ["decoder"]
+    },
+    "file": {
+      "operator": "file",
+      "inputs": ["persist"]
+    },
+    "clip": {
+      "operator": "clip",
+      "inputs": ["file"]
+    },
+    "preview": {
+      "operator": "preview",
+      "inputs": ["clip"]
+    }
+  },
+  "output": ["preview"]
+}

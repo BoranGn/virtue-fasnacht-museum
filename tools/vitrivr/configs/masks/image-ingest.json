@@ -1,0 +1,65 @@
+{
+  "schema": "masks",
+  "context": {
+    "contentFactory": "InMemoryContentFactory",
+    "resolvers": ["imagePreviews"]
+  },
+  "operators": {
+    "enumerator": {
+      "factory": "FileSystemEnumerator",
+      "parameters": {
+        "path": "../virtulearn-media/masks/",
+        "depth": "2",
+        "mediaTypes": "IMAGE"
+      }
+    },
+    "decoder": {
+      "factory": "ImageDecoder"
+    },
+    "persister": {
+      "factory": "PersistRetrievableTransformer"
+    },
+    "file": {
+      "field": "file"
+    },
+    "clip": {
+      "field": "clip"
+    },
+    "ocr": {
+      "field": "ocr"
+    },
+    "preview": {
+      "exporter": "imagePreview"
+    }
+  },
+  "operations": {
+    "enumerator": {
+      "operator": "enumerator"
+    },
+    "decoder": {
+      "operator": "decoder",
+      "inputs": ["enumerator"]
+    },
+    "persist": {
+      "operator": "persister",
+      "inputs": ["decoder"]
+    },
+    "file": {
+      "operator": "file",
+      "inputs": ["persist"]
+    },
+    "clip": {
+      "operator": "clip",
+      "inputs": ["file"]
+    },
+    "ocr": {
+      "operator": "ocr",
+      "inputs": ["clip"]
+    },
+    "preview": {
+      "operator": "preview",
+      "inputs": ["ocr"]
+    }
+  },
+  "output": ["preview"]
+}

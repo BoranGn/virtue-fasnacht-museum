@@ -1,0 +1,89 @@
+{
+  "schema": "music",
+  "context": {
+    "contentFactory": "InMemoryContentFactory",
+    "resolvers": ["videoPreviews"]
+  },
+  "operators": {
+    "enumerator": {
+      "factory": "FileSystemEnumerator",
+      "parameters": {
+        "path": "../virtulearn-media/music/",
+        "depth": "2",
+        "mediaTypes": "VIDEO"
+      }
+    },
+    "decoder": {
+      "factory": "VideoDecoder",
+      "parameters": {
+        "timeWindowMs": "1000"
+      }
+    },
+    "aggregator": {
+      "factory": "MiddleContentAggregator"
+    },
+    "persister": {
+      "factory": "PersistRetrievableTransformer"
+    },
+    "file": {
+      "field": "file"
+    },
+    "video": {
+      "field": "video"
+    },
+    "time": {
+      "field": "time"
+    },
+    "clip": {
+      "field": "clip"
+    },
+    "ocr": {
+      "field": "ocr"
+    },
+    "preview": {
+      "exporter": "videoPreview"
+    }
+  },
+  "operations": {
+    "enumerator": {
+      "operator": "enumerator"
+    },
+    "decoder": {
+      "operator": "decoder",
+      "inputs": ["enumerator"]
+    },
+    "aggregate": {
+      "operator": "aggregator",
+      "inputs": ["decoder"]
+    },
+    "persist": {
+      "operator": "persister",
+      "inputs": ["aggregate"]
+    },
+    "file": {
+      "operator": "file",
+      "inputs": ["persist"]
+    },
+    "video": {
+      "operator": "video",
+      "inputs": ["file"]
+    },
+    "time": {
+      "operator": "time",
+      "inputs": ["video"]
+    },
+    "clip": {
+      "operator": "clip",
+      "inputs": ["time"]
+    },
+    "ocr": {
+      "operator": "ocr",
+      "inputs": ["clip"]
+    },
+    "preview": {
+      "operator": "preview",
+      "inputs": ["ocr"]
+    }
+  },
+  "output": ["preview"]
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "fasnacht",
+  "schema": "masks",
   "context": {
     "contentFactory": "InMemoryContentFactory",
     "resolvers": ["videoPreviews"]
@@ -8,8 +8,8 @@
     "enumerator": {
       "factory": "FileSystemEnumerator",
       "parameters": {
-        "path": "../virtulearn-media/",
-        "depth": "3",
+        "path": "../virtulearn-media/masks/",
+        "depth": "2",
         "mediaTypes": "VIDEO"
       }
     },
