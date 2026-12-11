@@ -65,6 +65,17 @@ public static class VitrivrResponseParser
 	{
 		var parent = retrievable.Relationship?.PartOf;
 		var sourcePath = retrievable.Descriptors?.FilePath ?? parent?.Descriptors?.FilePath;
+
+		if (string.IsNullOrWhiteSpace(sourcePath))
+			return null;
+
+		var exhibitionFolder = GetExhibitionFolder(sourcePath);
+
+		if (string.IsNullOrWhiteSpace(exhibitionFolder))
+		{
+			Log.Info($"No exhibition folder found in '{sourcePath}'.");
+			return null;
+		}
 		var vector = retrievable.Descriptors?.ClipVector.Where(value => value.HasValue).Select(value => value!.Value).ToArray() ?? [];
 
 		var fileName = ExtractFileName(sourcePath!);
@@ -78,8 +89,17 @@ public static class VitrivrResponseParser
 
 		fileName = GetRuntimeFileName(fileName, mediaType);
 		var mediaFolderName = GetMediaFolderName(mediaType);
-		var localPath = Path.Combine(mediaFolderPath, mediaFolderName, fileName);
-		var remoteUrl = mediaBaseUrl.TrimEnd('/') + "/" + mediaFolderName + "/" + Uri.EscapeDataString(fileName);
+		var localPath = Path.Combine(
+			mediaFolderPath,
+			exhibitionFolder,
+			mediaFolderName,
+			fileName
+		);
+
+		var remoteUrl = mediaBaseUrl.TrimEnd('/')
+		                + "/" + Uri.EscapeDataString(exhibitionFolder)
+		                + "/" + mediaFolderName
+		                + "/" + Uri.EscapeDataString(fileName);
 		var startTimeSeconds = ToSeconds(retrievable.Descriptors?.TimeStart);
 		var metadata = new MediaMetadata(parent?.Id ?? retrievable.Id);
 
@@ -164,5 +184,21 @@ public static class VitrivrResponseParser
 			MediaType.Object3D => "3dPck",
 			_ => throw new InvalidOperationException($"Unsupported media type: {mediaType}")
 		};
+	}
+	/// <summary>
+	/// Extracts the exhibition folder from the original media path.
+	/// </summary>
+	/// <param name="sourcePath">The media file path returned by Vitrivr.</param>
+	/// <returns>The exhibition folder name, or <see langword="null"/>
+	/// if no exhibition folder is found.</returns>
+	private static string? GetExhibitionFolder(string sourcePath)
+	{
+		var parts = sourcePath.Replace('\\', '/').Split('/');
+
+		var index = Array.IndexOf(parts, "virtulearn-media");
+
+		return index >= 0 && index + 1 < parts.Length
+			? parts[index + 1]
+			: null;
 	}
 }
