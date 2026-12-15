@@ -28,6 +28,7 @@ public partial class SearchController : Node
 	private MediaPlacementController _mediaPlacement;
 	private SearchSettingsStore _searchSettingsStore;
 	private SearchUseCaseFactory _searchUseCaseFactory;
+	private string _activeSchema = "collection";
 
 	[Export] public NodePath InputBridgePath;
 	[Export] public NodePath MediaPlacementControllerPath;
@@ -73,7 +74,7 @@ public partial class SearchController : Node
 		_initialQuerySubmitted = true;
 		var query = _searchSettingsStore.ConfiguredQuery;
 		_logger.Info($"Initial text search submitted. Text='{query}', MediaMode={_gameSettingsStore.CurrentMediaMode}.");
-		var application = _searchUseCaseFactory.GetMuseumApplication();
+		var application = _searchUseCaseFactory.GetMuseumApplication(_activeSchema);
 		var capacity = _mediaPlacement.GetCapacity();
 		await SubmitSearch(() => application.SearchAsync(query, SearchLimit, _gameSettingsStore.CurrentMediaMode, capacity.Media2D, capacity.Objects3D), application.CompleteMediaPlacement, "Initial search");
 	}
@@ -114,7 +115,7 @@ public partial class SearchController : Node
 		_activeTextEdit.ReleaseFocus();
 		_logger.Info($"Text search submitted. Text='{text}', MediaMode={_gameSettingsStore.CurrentMediaMode}.");
 
-		var application = _searchUseCaseFactory.GetMuseumApplication();
+		var application = _searchUseCaseFactory.GetMuseumApplication(_activeSchema);
 		var capacity = _mediaPlacement.GetCapacity();
 		await SubmitSearch(() => application.SearchAsync(text, SearchLimit, _gameSettingsStore.CurrentMediaMode, capacity.Media2D, capacity.Objects3D), application.CompleteMediaPlacement, "Search");
 	}
@@ -133,7 +134,7 @@ public partial class SearchController : Node
 
 		_logger.Info($"Similarity search submitted. VectorLength={vector.Count}");
 
-		var application = _searchUseCaseFactory.GetMuseumApplication();
+		var application = _searchUseCaseFactory.GetMuseumApplication(_activeSchema);
 		var capacity = _mediaPlacement.GetCapacity();
 		await SubmitSearch(() => application.SearchAsync(vector, SearchLimit, _gameSettingsStore.CurrentMediaMode, capacity.Media2D, capacity.Objects3D), application.CompleteMediaPlacement, "Similarity search");
 	}
@@ -222,5 +223,33 @@ public partial class SearchController : Node
 		{
 			_isSearching = false;
 		}
+	}
+	/// <summary>
+	/// Selects an exhibition and searches its associated vitrivr schema.
+	/// </summary>
+	/// <param name="schema">The vitrivr schema associated with the exhibition.</param>
+	/// <param name="query">The initial search query for the exhibition.</param>
+	public async void SelectExhibition(string schema, string query)
+	{
+		if (!CanSubmitSearch("Exhibition search"))
+			return;
+
+		var application = _searchUseCaseFactory.GetMuseumApplication(schema);
+		var capacity = _mediaPlacement.GetCapacity();
+
+		await SubmitSearch(
+			() => application.SearchAsync(
+				query,
+				SearchLimit,
+				_gameSettingsStore.CurrentMediaMode,
+				capacity.Media2D,
+				capacity.Objects3D),
+			() =>
+			{
+				application.CompleteMediaPlacement();
+				_activeSchema = schema;
+			},
+			"Exhibition search"
+		);
 	}
 }

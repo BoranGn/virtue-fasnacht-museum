@@ -118,12 +118,18 @@ public static class VitrivrResponseParser
 	}
 
 	/// <summary>
-	/// Gets the file name from a Windows or Unix path.
+	/// Extracts the file name from a Windows path, Unix path, or file URI.
+	/// Decodes URL-encoded characters when necessary.
 	/// </summary>
-	/// <param name="path">The media file path.</param>
-	/// <returns>The file name.</returns>
+	/// <param name="path">The original media file path or file URI.</param>
+	/// <returns>The decoded file name.</returns>
 	private static string ExtractFileName(string path)
 	{
+		if (Uri.TryCreate(path, UriKind.Absolute, out var uri) && uri.IsFile)
+		{
+			path = uri.LocalPath;
+		}
+
 		return Path.GetFileName(path.Replace('\\', '/'));
 	}
 

@@ -18,9 +18,9 @@ public static class Video2DMediaRenderer
 	/// <returns>A task containing the controller used to update playback.</returns>
 	public static async Task<VideoPlaybackController> Render(Media2DDisplayInstance instance, string path, int? startTimeSeconds)
 	{
-		var player = new VideoStreamPlayer { Stream = new VideoStreamTheora { File = path }, Autoplay = false, Loop = false };
+		var player = new VideoStreamPlayer { Stream = new VideoStreamTheora { File = path }, Autoplay = false, Loop = true };
 		player.VolumeDb = -80.0f;
-		var startPositionSeconds = startTimeSeconds is > 0 ? startTimeSeconds.Value : 0.0;
+		var startPositionSeconds = 0.0;
 
 		instance.Item.AddChild(player);
 

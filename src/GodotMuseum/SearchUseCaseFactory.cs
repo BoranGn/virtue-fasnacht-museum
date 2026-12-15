@@ -25,10 +25,13 @@ public partial class SearchUseCaseFactory : Node
 	/// <summary>
 	/// Uses the current settings to create a museum application.
 	/// </summary>
+	/// <param name="schema">The vitrivr schema used by the museum application.</param>
 	/// <returns>The new museum application.</returns>
-	public IMuseumApplication GetMuseumApplication()
+	public IMuseumApplication GetMuseumApplication(
+		string schema = "collection")
 	{
-		_logger.Info($"Museum application created. CurrentIp='{_searchSettingsStore.CurrentIp}', MediaFolderPath='{_searchSettingsStore.CurrentMediaFolderPath}'.");
-		return MuseumApplicationFactory.CreateVitrivrApplication(_searchSettingsStore.CurrentIp, _searchSettingsStore.CurrentMediaFolderPath, ProjectSettings.GlobalizePath("user://"));
+		_logger.Info($"Museum application created. Schema='{schema}'.");
+
+		return MuseumApplicationFactory.CreateVitrivrApplication(_searchSettingsStore.CurrentIp, _searchSettingsStore.CurrentMediaFolderPath, ProjectSettings.GlobalizePath("user://"), schema);
 	}
 }

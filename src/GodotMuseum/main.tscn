@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://b7y5ijto8gvm2" path="res://GameSettingsStore.cs" id="3_2hygf"]
 [ext_resource type="Script" uid="uid://ulmqj7ytbj65" path="res://SearchUseCaseFactory.cs" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://djl0v8ero2htq" path="res://Museum/MuseumNode.tscn" id="4_lquwl"]
-[ext_resource type="Texture2D" uid="uid://bb4010j8bdjsi" path="res://Assets/HDRi/qwantani_dusk_2_puresky_4k.hdr" id="5_5vw27"]
+[ext_resource type="Texture2D" uid="uid://djvl4rh05r3w2" path="res://Assets/HDRi/qwantani_dusk_2_puresky_4k.hdr" id="5_5vw27"]
 [ext_resource type="Script" uid="uid://dhw4lrm45bj26" path="res://XrRenderProfile.cs" id="6_xr_profile"]
 
 [sub_resource type="Environment" id="Environment_272bh"]
@@ -167,6 +167,7 @@ Controller = NodePath("../../../../MuseumNode/SearchController")
 [node name="VisibilityController" parent="Player/XROrigin3D/LeftController" parent_id_path=PackedInt32Array(1807302450, 1233295448) index="7" unique_id=53525149]
 MuseumNodePath = NodePath("../../../../MuseumNode")
 OriginalSizeControllerPath = NodePath("../../../../MuseumNode/OriginalSizeController")
+SearchControllerPath = NodePath("../../../../MuseumNode/SearchController")
 
 [node name="MuseumNode" parent="." unique_id=1711306997 instance=ExtResource("4_lquwl")]
 

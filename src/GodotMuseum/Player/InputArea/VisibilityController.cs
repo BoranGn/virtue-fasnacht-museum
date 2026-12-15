@@ -26,6 +26,7 @@ public partial class VisibilityController : Node
 	[Export] public NodePath LeftPickupPath;
 	[Export] public NodePath MuseumNodePath;
 	[Export] public NodePath OriginalSizeControllerPath;
+	[Export] public NodePath SearchControllerPath;
 
 	/// <summary>
 	/// Finds the required nodes and connects the return button.
@@ -53,6 +54,32 @@ public partial class VisibilityController : Node
 			"go-back museum button");
 		if (_originalSizeController != null)
 			museumButton.Pressed += _originalSizeController.ReturnToMuseum;
+		var searchController =
+			GetNode<SearchController>(SearchControllerPath);
+
+		var masksButton = await this.WaitFor(
+			() => _exhibitionRoot.FindChild(
+				"MasksButton", true, false) as Button,
+			"masks button");
+
+		var musicButton = await this.WaitFor(
+			() => _exhibitionRoot.FindChild(
+				"MusicButton", true, false) as Button,
+			"music button");
+
+		var collectionButton = await this.WaitFor(
+			() => _exhibitionRoot.FindChild(
+				"CollectionButton", true, false) as Button,
+			"collection button");
+
+		masksButton.Pressed += () =>
+			searchController.SelectExhibition("masks","fasnacht");
+
+		musicButton.Pressed += () =>
+			searchController.SelectExhibition("music","fasnacht");
+
+		collectionButton.Pressed += () =>
+			searchController.SelectExhibition("collection","fasnacht");
 	}
 
 	/// <summary>

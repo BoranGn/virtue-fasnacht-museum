@@ -26,7 +26,6 @@ public sealed class VideoPlaybackController
 		_videoPlayer = videoPlayer;
 		_playIndicator = playIndicator;
 		_startPositionSeconds = startPositionSeconds;
-		_videoPlayer.Finished += StartFromKeyframe;
 	}
 
 	/// <summary>

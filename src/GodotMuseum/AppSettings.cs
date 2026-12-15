@@ -5,7 +5,7 @@ namespace BCSVRMuseum;
 /// </summary>
 public sealed class AppSettings
 {
-	public string ServerIp { get; set; } = "10.34.64.208";
-	public bool Tutorial { get; init; } = true;
+	public string ServerIp { get; set; } = "10.34.64.81";
+	public bool Tutorial { get; init; } = false;
 	public string Query { get; set; } = "default";
 }
