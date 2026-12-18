@@ -51,6 +51,8 @@ public partial class PlatformSwitcher : Node
 
 		_leftController = (XRController3D)_player.FindChild("LeftController", true, false);
 		_rightController = (XRController3D)_player.FindChild("RightController", true, false);
+		AddChild(new MuseumLanguage { Controller = _rightController });
+		AddChild(new ControllerHints { LeftController = _leftController, RightController = _rightController });
 
 		_body = (CharacterBody3D)_player.FindChild("PlayerBody", true, false);
 		var searchSettingsStore = (SearchSettingsStore)GetTree().Root.FindChild("SearchSettingsStore", true, false);

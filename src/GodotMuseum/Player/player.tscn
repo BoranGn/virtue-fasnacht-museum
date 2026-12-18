@@ -265,14 +265,38 @@ bottom_radius = 0.001
 height = 0.1
 radial_segments = 8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hshwv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76lrf"]
 albedo_color = Color(0.011764706, 0.4117647, 0.6313726, 1)
 emission_enabled = true
 emission = Color(0.05490196, 0.64705884, 0.9137255, 1)
 emission_energy_multiplier = 2.03
 
-[sub_resource type="SphereMesh" id="SphereMesh_hshwv"]
-material = SubResource("StandardMaterial3D_hshwv")
+[sub_resource type="SphereMesh" id="SphereMesh_efx54"]
+material = SubResource("StandardMaterial3D_76lrf")
+radius = 0.002
+height = 0.004
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_755ss"]
+albedo_color = Color(0.52156866, 0.52156866, 0.52156866, 1)
+emission_enabled = true
+emission = Color(0.33333334, 0.33333334, 0.33333334, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bbimk"]
+material = SubResource("StandardMaterial3D_755ss")
+top_radius = 0.001
+bottom_radius = 0.001
+height = 0.1
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0h3t"]
+albedo_color = Color(0.52156866, 0.52156866, 0.52156866, 1)
+emission_enabled = true
+emission = Color(0.33333334, 0.33333334, 0.33333334, 1)
+emission_energy_multiplier = 2.03
+
+[sub_resource type="SphereMesh" id="SphereMesh_i4o1l"]
+material = SubResource("StandardMaterial3D_m0h3t")
 radius = 0.002
 height = 0.004
 
@@ -519,6 +543,12 @@ bottom_radius = 0.001
 height = 0.101
 radial_segments = 8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hshwv"]
+albedo_color = Color(0.011764706, 0.4117647, 0.6313726, 1)
+emission_enabled = true
+emission = Color(0.05490196, 0.64705884, 0.9137255, 1)
+emission_energy_multiplier = 2.03
+
 [sub_resource type="SphereMesh" id="SphereMesh_o28un"]
 material = SubResource("StandardMaterial3D_hshwv")
 radius = 0.002
@@ -536,6 +566,35 @@ top_radius = 0.001
 bottom_radius = 0.001
 height = 0.1
 radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_hshwv"]
+material = SubResource("StandardMaterial3D_hshwv")
+radius = 0.002
+height = 0.004
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8mwp6"]
+albedo_color = Color(0.14117648, 0.41960785, 0.25882354, 1)
+emission_enabled = true
+emission = Color(0.32156864, 0.72156864, 0.47058824, 1)
+emission_energy_multiplier = 2.03
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qemgg"]
+material = SubResource("StandardMaterial3D_8mwp6")
+top_radius = 0.001
+bottom_radius = 0.001
+height = 0.1
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8viyr"]
+albedo_color = Color(0.25882354, 0.60784316, 0.40784314, 1)
+emission_enabled = true
+emission = Color(0.14117648, 0.41960785, 0.25882354, 1)
+emission_energy_multiplier = 2.03
+
+[sub_resource type="SphereMesh" id="SphereMesh_sm0op"]
+material = SubResource("StandardMaterial3D_8viyr")
+radius = 0.002
+height = 0.004
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dw050"]
 transparency = 1
@@ -634,7 +693,7 @@ visible = false
 hand_offset_mode = 4
 
 [node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1233295448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
+transform = Transform3D(1, 0, 0, 0, 0.99731064, -0.073290415, 0, 0.073290415, 0.99731064, -0.5, 1, -0.5)
 tracker = &"left_hand"
 
 [node name="LeftControllerModel" type="Node3D" parent="XROrigin3D/LeftController" unique_id=543847285]
@@ -694,8 +753,8 @@ mesh = SubResource("SphereMesh_n471f")
 [node name="ThumbstickHint" type="Node3D" parent="XROrigin3D/LeftController/LeftControllerModel" unique_id=428021387]
 transform = Transform3D(-0.510245, -0.53970087, 0.66960675, 0.5860151, 0.3516837, 0.7300038, -0.6294733, 0.76488054, 0.13682806, 0.02318272, 0.01950705, -0.03481114)
 
-[node name="Label" type="Label3D" parent="XROrigin3D/LeftController/LeftControllerModel/ThumbstickHint" unique_id=859159738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.016, -0.098)
+[node name="Label" type="Label3D" parent="XROrigin3D/LeftController/LeftControllerModel/ThumbstickHint" unique_id=967869462]
+transform = Transform3D(1.0000002, -5.401671e-08, 2.2351742e-08, -3.7252903e-08, 1, -2.9802322e-08, -2.7939677e-08, -1.4901161e-07, 1, 0.120000005, 0.015999913, -0.09800017)
 pixel_size = 0.0004
 billboard = 1
 modulate = Color(0.21960784, 0.7411765, 0.972549, 1)
@@ -703,13 +762,33 @@ text = "Tilt: Walk"
 font_size = 36
 outline_size = 6
 
-[node name="Line" type="MeshInstance3D" parent="XROrigin3D/LeftController/LeftControllerModel/ThumbstickHint" unique_id=179465311]
-transform = Transform3D(0.0920506, -0.8589221, 0.5037653, 0.9952284, 0.06290659, -0.07459721, 0.032382846, 0.5082278, 0.86061406, 0.053987026, 0.0069295466, -0.059146523)
+[node name="Line" type="MeshInstance3D" parent="XROrigin3D/LeftController/LeftControllerModel/ThumbstickHint" unique_id=1941776000]
+transform = Transform3D(0.0920506, -0.8589222, 0.5037653, 0.9952285, 0.06290659, -0.07459724, 0.032382786, 0.50822794, 0.86061406, 0.053987026, 0.006929457, -0.059146613)
 mesh = SubResource("CylinderMesh_7emwf")
 
 [node name="Marker" type="MeshInstance3D" parent="XROrigin3D/LeftController/LeftControllerModel/ThumbstickHint" unique_id=650085445]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0.01, -0.033)
-mesh = SubResource("SphereMesh_hshwv")
+transform = Transform3D(1.0000001, -2.2351742e-08, 2.2351742e-08, -1.8626451e-09, 1, -2.9802322e-08, -5.401671e-08, -5.9604645e-08, 1, 0.00999999, 0.009999961, -0.033000052)
+mesh = SubResource("SphereMesh_efx54")
+
+[node name="XButtonHint" type="Node3D" parent="XROrigin3D/LeftController/LeftControllerModel" unique_id=16283692]
+transform = Transform3D(-0.510245, -0.53970087, 0.66960675, 0.5860151, 0.3516837, 0.7300038, -0.6294733, 0.76488054, 0.13682806, 0.02318272, 0.01950705, -0.03481114)
+
+[node name="Label" type="Label3D" parent="XROrigin3D/LeftController/LeftControllerModel/XButtonHint" unique_id=859159738]
+transform = Transform3D(1.0000007, -8.754432e-08, 5.867332e-07, -2.4400651e-07, 1, -1.1920929e-07, -8.381903e-07, -2.9802322e-07, 1, 0.08760536, 0.076390475, -0.05137688)
+pixel_size = 0.0004
+billboard = 1
+modulate = Color(0.52156866, 0.52156866, 0.52156866, 1)
+text = "Toggle hints"
+font_size = 29
+outline_size = 6
+
+[node name="Line" type="MeshInstance3D" parent="XROrigin3D/LeftController/LeftControllerModel/XButtonHint" unique_id=179465311]
+transform = Transform3D(-0.49857527, -0.7598023, 0.41728622, 0.6938695, -0.6383412, -0.33326894, 0.5195874, 0.12338406, 0.8454623, 0.03553331, 0.051056832, -0.024633914)
+mesh = SubResource("CylinderMesh_bbimk")
+
+[node name="Marker" type="MeshInstance3D" parent="XROrigin3D/LeftController/LeftControllerModel/XButtonHint" unique_id=2033326397]
+transform = Transform3D(1.0000002, -2.4214387e-08, 3.501773e-07, -1.5459955e-07, 1, -5.9604645e-08, -5.699694e-07, -1.1920929e-07, 1, -0.003910303, 0.018716305, -0.018755972)
+mesh = SubResource("SphereMesh_i4o1l")
 
 [node name="GripHint" type="Node3D" parent="XROrigin3D/LeftController/LeftControllerModel" unique_id=1327577245]
 
@@ -871,6 +950,26 @@ mesh = SubResource("CylinderMesh_76lrf")
 [node name="Marker" type="MeshInstance3D" parent="XROrigin3D/RightController/RightControllerModel/ThumbstickHint" unique_id=387642339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0.01, -0.033)
 mesh = SubResource("SphereMesh_hshwv")
+
+[node name="AButtonHint" type="Node3D" parent="XROrigin3D/RightController/RightControllerModel" unique_id=212803084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, -0.004)
+
+[node name="Label" type="Label3D" parent="XROrigin3D/RightController/RightControllerModel/AButtonHint" unique_id=1692858065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09915686, 0.06634104, -0.027480602)
+pixel_size = 0.0004
+billboard = 1
+modulate = Color(0.39607844, 0.7882353, 0.54509807, 1)
+text = "Deutsch"
+font_size = 28
+outline_size = 6
+
+[node name="Line" type="MeshInstance3D" parent="XROrigin3D/RightController/RightControllerModel/AButtonHint" unique_id=1475534438]
+transform = Transform3D(-0.44271076, -0.8961939, -0.029049516, 0.8940201, -0.44365954, 0.062416434, -0.06882557, 0.0016618073, 0.9976281, 0.042607844, 0.038159966, -0.01690042)
+mesh = SubResource("CylinderMesh_qemgg")
+
+[node name="Marker" type="MeshInstance3D" parent="XROrigin3D/RightController/RightControllerModel/AButtonHint" unique_id=1757467325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0017480254, 0.01601991, -0.016494751)
+mesh = SubResource("SphereMesh_sm0op")
 
 [node name="Label3D" type="Label3D" parent="XROrigin3D/RightController/RightControllerModel" unique_id=2109977179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.09)

@@ -73,10 +73,10 @@ public partial class VisibilityController : Node
 			"collection button");
 
 		masksButton.Pressed += () =>
-			searchController.SelectExhibition("masks","fasnacht");
+			searchController.SelectExhibition("masks","Fasnacht masks");
 
 		musicButton.Pressed += () =>
-			searchController.SelectExhibition("music","fasnacht");
+			searchController.SelectExhibition("music","drums and piccolo");
 
 		collectionButton.Pressed += () =>
 			searchController.SelectExhibition("collection","fasnacht");
